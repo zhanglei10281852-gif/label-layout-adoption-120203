@@ -1,0 +1,86 @@
+{
+  "stations": {
+    "old": {
+      "supports": [
+        "short"
+      ]
+    },
+    "modern": {
+      "supports": [
+        "short",
+        "detail"
+      ]
+    }
+  },
+  "labels": {
+    "A": {
+      "short": "3",
+      "detail": "row1"
+    },
+    "B": {
+      "short": "3",
+      "detail": "row2"
+    },
+    "C": {
+      "short": "4",
+      "detail": "row3"
+    }
+  },
+  "history": [
+    [
+      "shown",
+      "A",
+      "short",
+      "old"
+    ],
+    [
+      "taken",
+      "A",
+      "old"
+    ],
+    [
+      "ack",
+      "B",
+      "detail",
+      "modern"
+    ]
+  ],
+  "events": [
+    [
+      "request",
+      "B",
+      "old"
+    ],
+    [
+      "shown",
+      "B",
+      "detail",
+      "modern"
+    ],
+    [
+      "detached",
+      "A",
+      "old"
+    ],
+    [
+      "shown",
+      "B",
+      "short",
+      "old"
+    ],
+    [
+      "received",
+      "B",
+      "old"
+    ]
+  ],
+  "control": {
+    "independent": "C",
+    "late": [
+      "shown",
+      "A",
+      "short",
+      "old"
+    ]
+  }
+}
