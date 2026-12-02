@@ -35,6 +35,12 @@
       "detail": "row3",
       "styleRevision": 1,
       "slot": "N3"
+    },
+    "D": {
+      "short": "5",
+      "detail": "row4",
+      "styleRevision": 7,
+      "slot": "S4"
     }
   },
   "options": {
@@ -128,6 +134,7 @@
     "swappedSlots": [
       "N1",
       "N2"
-    ]
+    ],
+    "independentSouthLabel": "D"
   }
 }
