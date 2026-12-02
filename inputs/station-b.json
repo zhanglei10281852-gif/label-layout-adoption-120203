@@ -1,0 +1,52 @@
+{
+  "source": "south-style",
+  "role": "南站兼容审核和发借台",
+  "wire": "lines",
+  "commands": [
+    "accept-style",
+    "dispatch"
+  ],
+  "reports": {
+    "style-2": {
+      "minute": 2,
+      "kind": "approvedStyle",
+      "payload": {
+        "label": "B",
+        "detail": "row2",
+        "style": 2,
+        "oldProof": "SB2"
+      }
+    },
+    "known": {
+      "minute": 11,
+      "kind": "received",
+      "payload": {
+        "label": "B",
+        "rack": "northRack",
+        "slot": "N2"
+      },
+      "verb": "dispatch",
+      "subject": "B"
+    },
+    "style-3": {
+      "minute": 35,
+      "kind": "styleAccepted",
+      "payload": {
+        "label": "B",
+        "style": 3,
+        "replaces": "SB2"
+      },
+      "verb": "accept-style",
+      "subject": "B"
+    },
+    "independent": {
+      "minute": 17,
+      "kind": "styleActive",
+      "payload": {
+        "label": "D",
+        "detail": "row4",
+        "style": 7
+      }
+    }
+  }
+}

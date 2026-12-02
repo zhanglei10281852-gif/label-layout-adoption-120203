@@ -1,0 +1,63 @@
+{
+  "source": "rack-readers",
+  "role": "架位传感器和便携端",
+  "wire": "object",
+  "commands": [
+    "attach-adapter",
+    "rewrite",
+    "unrack"
+  ],
+  "reports": {
+    "collision": {
+      "minute": 12,
+      "kind": "rackDisplay",
+      "payload": {
+        "rack": "northRack",
+        "A": [
+          "N1",
+          "3"
+        ],
+        "B": [
+          "N2",
+          "3"
+        ]
+      }
+    },
+    "known": {
+      "minute": 15,
+      "kind": "styleApplied",
+      "payload": {
+        "label": "B",
+        "slot": "N2",
+        "short": "8",
+        "style": 3
+      },
+      "verb": "rewrite",
+      "subject": "B"
+    },
+    "adapter": {
+      "minute": 15,
+      "kind": "adapterAttached",
+      "payload": {
+        "label": "B",
+        "adapter": "K",
+        "supported": [
+          "P"
+        ]
+      },
+      "verb": "attach-adapter",
+      "subject": "B"
+    },
+    "detached-a": {
+      "minute": 30,
+      "kind": "detached",
+      "payload": {
+        "label": "A",
+        "slot": "N1",
+        "proof": "left-A"
+      },
+      "verb": "unrack",
+      "subject": "A"
+    }
+  }
+}

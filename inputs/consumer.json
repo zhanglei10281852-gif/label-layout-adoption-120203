@@ -1,0 +1,18 @@
+{
+  "consumer": "固定架旧凭条",
+  "readback": [
+    "ticket",
+    "rack",
+    "slot",
+    "short",
+    "style"
+  ],
+  "prior": {
+    "ticket": "RA",
+    "rack": "northRack",
+    "slot": "N1",
+    "short": "3",
+    "style": 1
+  },
+  "contract": "原凭条仍能查询。旧站范围随实际槽位和物理标记改变。南站拿回旧版审批时仍须核对该审批当前使用的样式。"
+}
