@@ -1,86 +1,133 @@
 {
-  "stations": {
-    "old": {
-      "supports": [
-        "short"
-      ]
-    },
-    "modern": {
-      "supports": [
-        "short",
-        "detail"
-      ]
-    }
+  "readers": {
+    "northRack": [
+      "rack",
+      "slot",
+      "short"
+    ],
+    "P": [
+      "short",
+      "adapter"
+    ],
+    "Q": [
+      "short"
+    ],
+    "south": [
+      "detail",
+      "styleRevision"
+    ]
   },
   "labels": {
     "A": {
       "short": "3",
-      "detail": "row1"
+      "detail": "row1",
+      "styleRevision": 1,
+      "slot": "N1"
     },
     "B": {
       "short": "3",
-      "detail": "row2"
+      "detail": "row2",
+      "styleRevision": 2,
+      "slot": "N2"
     },
     "C": {
       "short": "4",
-      "detail": "row3"
+      "detail": "row3",
+      "styleRevision": 1,
+      "slot": "N3"
     }
+  },
+  "options": {
+    "spareShort": "8",
+    "spareAdapter": "K",
+    "styleAcceptedAfter": 35,
+    "adapterAttachAt": 15,
+    "rewriteReadyAt": 15,
+    "onlyOneDisplayModeAtOnce": true
   },
   "history": [
     [
-      "shown",
+      1,
+      "rackClaim",
       "A",
-      "short",
-      "old"
+      "N1",
+      "RA"
     ],
     [
-      "taken",
-      "A",
-      "old"
-    ],
-    [
-      "ack",
+      2,
+      "approvedStyle",
       "B",
-      "detail",
-      "modern"
+      2,
+      "SB2"
     ]
   ],
   "events": [
     [
-      "request",
+      7,
+      "dispatch",
       "B",
-      "old"
+      "south",
+      "north"
     ],
     [
-      "shown",
-      "B",
-      "detail",
-      "modern"
-    ],
-    [
-      "detached",
-      "A",
-      "old"
-    ],
-    [
-      "shown",
-      "B",
-      "short",
-      "old"
-    ],
-    [
+      11,
       "received",
       "B",
-      "old"
+      "N2",
+      "RB"
+    ],
+    [
+      12,
+      "shown",
+      "B",
+      "N2",
+      "3"
+    ],
+    [
+      13,
+      "askRemovable",
+      "B",
+      "P"
+    ],
+    [
+      16,
+      "askFollowup",
+      "B",
+      "Q"
+    ],
+    [
+      17,
+      "askRelend",
+      "B",
+      "south"
+    ],
+    [
+      21,
+      "verifyRackClaim",
+      "A",
+      "RA"
+    ],
+    [
+      35,
+      "readyToReviewStyle",
+      "south"
     ]
   ],
   "control": {
-    "independent": "C",
-    "late": [
-      "shown",
+    "lateOldDisplay": [
+      "B",
+      "N2",
+      "3",
+      2
+    ],
+    "detach": [
       "A",
-      "short",
-      "old"
+      "N1"
+    ],
+    "wrongAdapter": "C",
+    "swappedSlots": [
+      "N1",
+      "N2"
     ]
   }
 }

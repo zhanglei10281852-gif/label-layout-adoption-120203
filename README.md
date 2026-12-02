@@ -1,17 +1,21 @@
 # 多站分辨率协商的标签样式接续
 
-短码可碰撞。layout 是可读信息范围。ack、shown 和 detached 属于不同事件，slot 是实架。
+仓库提供本地演练的合成资料与 Node.js 22 资料检查入口。
 
-资料目录 inputs 包含 case.json。资料入口只检查文件和 JSON 外层格式。
+## 资料协议
 
-## 本地运行
+固定架见 `(rack,slot,short)`，便携 P 除 `short` 也可见装在实体上的 `adapter`。便携 Q 只见 `short`。新站按 `(detail,styleRevision)` 校验旧收据。`styleApplied` 与 `adapterAttached` 是设备实施回证，调度或旧确认不替代。
 
-使用 Node.js 22 和 npm 安装锁定环境、检查资料并运行测试。
+slot 的证据仅在实物仍在对应槽位时成立。空闲码 `8` 可为 B 改版，须等采用回证；出于跨站兼容，改版后的新站复借需 `styleAccepted` 才算受理。可拆转接标记使 P 能离架确认 B，Q 仍只支持普通短点阵。两条路线都可以维持 A 的旧在架凭条。
+
+`control` 包含旧版重传和离架风险；旧站借用权和新站样式接受权是两个主体发出，不能靠猜测补齐。
+
+## 启动资料检查
+
+在项目目录依次运行以下命令。测试覆盖输入目录、可移植启动与格式错误。
 
 ```sh
-npm ci --ignore-scripts --no-audit --no-fund
+npm ci --offline --ignore-scripts --no-audit --no-fund
 node inspect-inputs.mjs
 npm test
 ```
-
-可向检查入口传入另一个资料目录。输出包含相对文件名及字节数，错误会附上文件名。
