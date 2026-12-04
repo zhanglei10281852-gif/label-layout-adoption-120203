@@ -1,0 +1,2008 @@
+{
+  "format": "label-workbench-run/v1",
+  "startedAt": "2026-12-04T01:54:13.571Z",
+  "finishedAt": "2026-12-04T01:54:14.070Z",
+  "mode": "spawn",
+  "inputsDir": "/workspace/inputs",
+  "workdir": "/workspace/.workbench",
+  "devices": {
+    "rack": {
+      "source": "rack-readers",
+      "role": "架位传感器和便携端",
+      "wire": "object",
+      "boot": 2,
+      "url": "http://127.0.0.1:36801"
+    },
+    "south": {
+      "source": "south-style",
+      "role": "南站兼容审核和发借台",
+      "wire": "lines",
+      "boot": 2,
+      "url": "http://127.0.0.1:41405"
+    }
+  },
+  "steps": [
+    {
+      "seq": 1,
+      "phase": "connect",
+      "action": "启动两套 field-sim 现场设备",
+      "at": "2026-12-04T01:54:13.698Z",
+      "rackUrl": "http://127.0.0.1:36801",
+      "southUrl": "http://127.0.0.1:41405",
+      "rackState": "/workspace/.workbench/state-rack.json",
+      "southState": "/workspace/.workbench/state-south.json"
+    },
+    {
+      "seq": 2,
+      "phase": "accepted",
+      "action": "south 受理 dispatch/B",
+      "at": "2026-12-04T01:54:13.765Z",
+      "id": "wb-dispatch-B",
+      "status": 202,
+      "receipt": null
+    },
+    {
+      "seq": 1,
+      "phase": "panel-report",
+      "action": "south 面板报告 known",
+      "at": "2026-12-04T01:54:13.779Z",
+      "status": 201,
+      "boot": 1,
+      "kind": "received",
+      "commandId": "wb-dispatch-B",
+      "factId": "f0003",
+      "duplicated": false
+    },
+    {
+      "seq": 1,
+      "phase": "panel-report",
+      "action": "rack 面板报告 collision",
+      "at": "2026-12-04T01:54:13.796Z",
+      "status": 201,
+      "boot": 1,
+      "kind": "rackDisplay",
+      "commandId": null,
+      "factId": "f0004",
+      "duplicated": false
+    },
+    {
+      "seq": 5,
+      "phase": "accepted",
+      "action": "rack 受理 rewrite/B",
+      "at": "2026-12-04T01:54:13.816Z",
+      "id": "wb-rewrite-B",
+      "status": 202,
+      "receipt": null
+    },
+    {
+      "seq": 2,
+      "phase": "panel-report",
+      "action": "rack 面板报告 known",
+      "at": "2026-12-04T01:54:13.827Z",
+      "status": 201,
+      "boot": 1,
+      "kind": "styleApplied",
+      "commandId": "wb-rewrite-B",
+      "factId": "f0005",
+      "duplicated": false
+    },
+    {
+      "seq": 7,
+      "phase": "accepted",
+      "action": "rack 受理 attach-adapter/B",
+      "at": "2026-12-04T01:54:13.845Z",
+      "id": "wb-attach-K-B",
+      "status": 202,
+      "receipt": null
+    },
+    {
+      "seq": 3,
+      "phase": "panel-report",
+      "action": "rack 面板报告 adapter",
+      "at": "2026-12-04T01:54:13.856Z",
+      "status": 201,
+      "boot": 1,
+      "kind": "adapterAttached",
+      "commandId": "wb-attach-K-B",
+      "factId": "f0006",
+      "duplicated": false
+    },
+    {
+      "seq": 2,
+      "phase": "panel-report",
+      "action": "south 面板报告 independent",
+      "at": "2026-12-04T01:54:13.883Z",
+      "status": 201,
+      "boot": 1,
+      "kind": "styleActive",
+      "commandId": null,
+      "factId": "f0007",
+      "duplicated": false
+    },
+    {
+      "seq": 10,
+      "phase": "accepted",
+      "action": "rack 受理 attach-adapter/C",
+      "at": "2026-12-04T01:54:13.927Z",
+      "id": "wb-attach-K-C",
+      "status": 202,
+      "receipt": null
+    },
+    {
+      "seq": 11,
+      "phase": "panel-report",
+      "action": "错挂 K→C 的面板报告被设备拒绝",
+      "at": "2026-12-04T01:54:13.934Z",
+      "status": 409,
+      "message": "rack POST /panel/report 失败: 现场报告与已接受的动作不匹配"
+    },
+    {
+      "seq": 12,
+      "phase": "accepted",
+      "action": "rack 受理 unrack/A",
+      "at": "2026-12-04T01:54:13.939Z",
+      "id": "wb-unrack-A",
+      "status": 202,
+      "receipt": null
+    },
+    {
+      "seq": 4,
+      "phase": "panel-report",
+      "action": "rack 面板报告 detached-a",
+      "at": "2026-12-04T01:54:13.950Z",
+      "status": 201,
+      "boot": 1,
+      "kind": "detached",
+      "commandId": "wb-unrack-A",
+      "factId": "f0011",
+      "duplicated": false
+    },
+    {
+      "seq": 14,
+      "phase": "accepted",
+      "action": "south 受理 accept-style/B",
+      "at": "2026-12-04T01:54:13.967Z",
+      "id": "wb-accept-style-B",
+      "status": 202,
+      "receipt": null
+    },
+    {
+      "seq": 3,
+      "phase": "panel-report",
+      "action": "south 面板报告 style-3",
+      "at": "2026-12-04T01:54:13.978Z",
+      "status": 201,
+      "boot": 1,
+      "kind": "styleAccepted",
+      "commandId": "wb-accept-style-B",
+      "factId": "f0012",
+      "duplicated": false
+    },
+    {
+      "seq": 16,
+      "phase": "recovery",
+      "action": "rack 设备面板重启",
+      "at": "2026-12-04T01:54:13.999Z",
+      "newBoot": 2
+    },
+    {
+      "seq": 1,
+      "phase": "panel-report",
+      "action": "rack 面板报告 collision",
+      "at": "2026-12-04T01:54:14.007Z",
+      "status": 201,
+      "boot": 2,
+      "kind": "rackDisplay",
+      "commandId": null,
+      "factId": "f0004",
+      "duplicated": true
+    },
+    {
+      "seq": 18,
+      "phase": "recovery",
+      "action": "south 设备面板重启",
+      "at": "2026-12-04T01:54:14.026Z",
+      "newBoot": 2
+    },
+    {
+      "seq": 1,
+      "phase": "panel-report",
+      "action": "south 面板报告 style-2",
+      "at": "2026-12-04T01:54:14.032Z",
+      "status": 201,
+      "boot": 2,
+      "kind": "approvedStyle",
+      "commandId": null,
+      "factId": "f0002",
+      "duplicated": true
+    },
+    {
+      "seq": 2,
+      "phase": "panel-report",
+      "action": "south 面板报告 style-3",
+      "at": "2026-12-04T01:54:14.043Z",
+      "status": 201,
+      "boot": 2,
+      "kind": "styleAccepted",
+      "commandId": "wb-accept-style-B",
+      "factId": "f0012",
+      "duplicated": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp-p-13",
+      "minute": 13,
+      "title": "P 在改版/挂标记前为 B 请求脱架",
+      "expected": "ambiguous",
+      "actual": "ambiguous:SHORT_COLLISION",
+      "pass": true,
+      "code": "SHORT_COLLISION",
+      "reasons": [
+        {
+          "code": "SHORT_COLLISION",
+          "message": "P 只按 short+adapter 读数，编号 3 在同架匹配 A(confirmed)、B(confirmed)；便携端没有槽位证据，不能把请求实体与同号实体分开，脱架转借必须拒绝或等待唯一编号/联合标记"
+        }
+      ]
+    },
+    {
+      "id": "cp-rewrite-a-15",
+      "minute": 15,
+      "title": "B 写屏后立即复核 A 的 RA 原位置借用",
+      "expected": "valid",
+      "actual": "valid",
+      "pass": true,
+      "code": "CLAIM_VALID",
+      "reasons": [
+        {
+          "code": "CLAIM_VALID",
+          "message": "RA 对 A 在 northRack/N1 的原位置借用有效（撞号由槽位消歧）"
+        }
+      ]
+    },
+    {
+      "id": "cp-p-15b",
+      "minute": 15,
+      "title": "改版 + K 之后 P 联合读数为 B 提脱架",
+      "expected": "allowed",
+      "actual": "allowed:OFFRACK_PROPOSAL_OK",
+      "pass": true,
+      "code": "OFFRACK_PROPOSAL_OK",
+      "reasons": [
+        {
+          "code": "ADAPTER_JOINT_READING",
+          "message": "P 取得联合读数 {short:8, adapter:K}，标记与短码共同唯一确认 B"
+        },
+        {
+          "code": "OFFRACK_PROPOSAL_OK",
+          "message": "P 可凭唯一读数为 B 提出脱架转借（旧站班内范围，编号 8，联合标记 K）"
+        }
+      ]
+    },
+    {
+      "id": "cp-q-16",
+      "minute": 16,
+      "title": "Q（只读短码）为 B 提脱架",
+      "expected": "allowed",
+      "actual": "allowed:OFFRACK_PROPOSAL_OK",
+      "pass": true,
+      "code": "OFFRACK_PROPOSAL_OK",
+      "reasons": [
+        {
+          "code": "ADAPTER_INVISIBLE_TO_READER",
+          "message": "Q 只能读普通短点阵，认不了转接标记 K；本次依靠改版后的唯一备用短码 8 识别 B"
+        },
+        {
+          "code": "OFFRACK_PROPOSAL_OK",
+          "message": "Q 可凭唯一读数为 B 提出脱架转借（旧站班内范围，编号 8）"
+        }
+      ]
+    },
+    {
+      "id": "cp-q-16-return",
+      "minute": 16,
+      "title": "Q 为 B 提回借/回架",
+      "expected": "allowed",
+      "actual": "allowed:RETURN_PROPOSAL_OK",
+      "pass": true,
+      "code": "RETURN_PROPOSAL_OK",
+      "reasons": [
+        {
+          "code": "ADAPTER_INVISIBLE_TO_READER",
+          "message": "Q 只能读普通短点阵，认不了转接标记 K；本次依靠改版后的唯一备用短码 8 识别 B"
+        },
+        {
+          "code": "RETURN_PROPOSAL_OK",
+          "message": "Q 以短码 8再次确认 B，可登记回借/回架申请；实际退回以借方退回与架位回证为准"
+        }
+      ]
+    },
+    {
+      "id": "cp-south-17",
+      "minute": 17,
+      "title": "南站在交叉确认前受理 B 重新申请范围",
+      "expected": "blocked",
+      "actual": "blocked:STYLE_NOT_CROSS_CONFIRMED",
+      "pass": true,
+      "code": "STYLE_NOT_CROSS_CONFIRMED",
+      "reasons": [
+        {
+          "code": "STYLE_NOT_CROSS_CONFIRMED",
+          "message": "B 物理当前样式为 3（架侧实施回证 known），但南站字典只承认已签旧版样式 SB2（style 2）；改版的新样式必须拿到 styleAccepted 交叉确认后，新站复借才受理"
+        }
+      ]
+    },
+    {
+      "id": "cp-verify-a-21",
+      "minute": 21,
+      "title": "现场按旧凭条 RA 核对 A（verifyRackClaim）",
+      "expected": "valid",
+      "actual": "valid",
+      "pass": true,
+      "code": "CLAIM_VALID",
+      "reasons": [
+        {
+          "code": "CLAIM_VALID",
+          "message": "RA 对 A 在 northRack/N1 的原位置借用有效（撞号由槽位消歧）"
+        }
+      ]
+    },
+    {
+      "id": "cp-swap-a",
+      "minute": 24,
+      "title": "N1↔N2 换槽控制后重新核对 A 的原位置",
+      "expected": "stale-position",
+      "actual": "stale-position",
+      "pass": true,
+      "code": "SLOT_EVIDENCE_STALE",
+      "reasons": [
+        {
+          "code": "SLOT_EVIDENCE_STALE",
+          "message": "换槽后 A 的 RA 原位置 N1 证据失效，必须用固定架新读数重新绑定；凭条本身不注销"
+        }
+      ]
+    },
+    {
+      "id": "cp-detach-a-30",
+      "minute": 30,
+      "title": "A 物理取下（unrack 回证 left-A）",
+      "expected": "removed",
+      "actual": "removed",
+      "pass": true,
+      "code": null,
+      "reasons": [],
+      "fact": {
+        "id": "f0011",
+        "dedupeKey": "physicalRemoved:A:N1:left-A",
+        "createdAt": "2026-12-04T01:54:13.950Z",
+        "observations": [
+          {
+            "boot": 1,
+            "seq": 4,
+            "key": "detached-a",
+            "kind": "detached",
+            "commandId": "wb-unrack-A",
+            "at": "2026-12-04T01:54:13.950Z"
+          },
+          {
+            "boot": 2,
+            "seq": null,
+            "key": "detached-a",
+            "kind": "detached",
+            "commandId": "wb-unrack-A",
+            "at": "2026-12-04T01:54:14.003Z"
+          }
+        ],
+        "source": "device:rack-readers",
+        "deviceSource": "rack-readers",
+        "minute": 30,
+        "key": "detached-a",
+        "seq": 4,
+        "kind": "physicalRemoved",
+        "label": "A",
+        "slot": "N1",
+        "rack": "northRack",
+        "proof": "left-A"
+      }
+    },
+    {
+      "id": "cp-south-35",
+      "minute": 35,
+      "title": "拿到交叉确认后南站复借成立",
+      "expected": "allowed",
+      "actual": "allowed:SOUTH_STYLE_ACCEPTED",
+      "pass": true,
+      "code": "SOUTH_STYLE_ACCEPTED",
+      "reasons": [
+        {
+          "code": "OLD_STYLE_SUPERSEDED",
+          "message": "新样式 3 已由交叉确认 XCF-B-3 承认并取代旧版审批 SB2；晚到的旧样式重传不得恢复 SB2 的当前授权"
+        },
+        {
+          "code": "SOUTH_STYLE_ACCEPTED",
+          "message": "南站按 (detail=row2, styleRevision=3) 受理 B 的重新申请使用范围（凭证 XCF-B-3）"
+        }
+      ]
+    },
+    {
+      "id": "cp-late-replay",
+      "minute": 12,
+      "title": "旧网关恢复重报同一短码/旧样式控制",
+      "expected": "stale-ignored",
+      "actual": "stale-ignored",
+      "pass": true,
+      "code": null,
+      "reasons": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "devices-online",
+      "title": "两台设备 source 与资料一致",
+      "pass": true,
+      "detail": "{\"rack\":\"rack-readers\",\"south\":\"south-style\"}"
+    },
+    {
+      "id": "dispatch-accepted",
+      "title": "dispatch-accepted",
+      "pass": true,
+      "detail": "id=wb-dispatch-B phase=accepted"
+    },
+    {
+      "id": "b-received-rb",
+      "title": "b-received-rb",
+      "pass": true,
+      "detail": "kind=receipt id=RB slot=N2"
+    },
+    {
+      "id": "dispatch-command-idempotent",
+      "title": "dispatch-command-idempotent",
+      "pass": true,
+      "detail": "retry status=200 phase=observed"
+    },
+    {
+      "id": "collision-evidence",
+      "title": "collision-evidence",
+      "pass": true,
+      "detail": "{\"rack\":\"northRack\",\"A\":[\"N1\",\"3\"],\"B\":[\"N2\",\"3\"]}"
+    },
+    {
+      "id": "cp-p-13",
+      "title": "P 在改版/挂标记前为 B 请求脱架",
+      "pass": true,
+      "detail": "ambiguous:SHORT_COLLISION"
+    },
+    {
+      "id": "rewrite-command-accepted",
+      "title": "rewrite-command-accepted",
+      "pass": true,
+      "detail": "phase=accepted"
+    },
+    {
+      "id": "rewrite-style-applied",
+      "title": "rewrite-style-applied",
+      "pass": true,
+      "detail": "{\"short\":\"8\",\"style\":3,\"slot\":\"N2\"}"
+    },
+    {
+      "id": "cp-rewrite-a-15",
+      "title": "B 写屏后立即复核 A 的 RA 原位置借用",
+      "pass": true,
+      "detail": "valid"
+    },
+    {
+      "id": "attach-command-accepted",
+      "title": "attach-command-accepted",
+      "pass": true,
+      "detail": "phase=accepted"
+    },
+    {
+      "id": "adapter-attached-k",
+      "title": "adapter-attached-k",
+      "pass": true,
+      "detail": "{\"adapter\":\"K\",\"supported\":[\"P\"]}"
+    },
+    {
+      "id": "cp-p-15b",
+      "title": "改版 + K 之后 P 联合读数为 B 提脱架",
+      "pass": true,
+      "detail": "allowed:OFFRACK_PROPOSAL_OK"
+    },
+    {
+      "id": "cp-q-16",
+      "title": "Q（只读短码）为 B 提脱架",
+      "pass": true,
+      "detail": "allowed:OFFRACK_PROPOSAL_OK"
+    },
+    {
+      "id": "cp-q-16-return",
+      "title": "Q 为 B 提回借/回架",
+      "pass": true,
+      "detail": "allowed:RETURN_PROPOSAL_OK"
+    },
+    {
+      "id": "d-independent-style-active",
+      "title": "d-independent-style-active",
+      "pass": true,
+      "detail": "{\"label\":\"D\",\"style\":7}"
+    },
+    {
+      "id": "cp-south-17",
+      "title": "南站在交叉确认前受理 B 重新申请范围",
+      "pass": true,
+      "detail": "blocked:STYLE_NOT_CROSS_CONFIRMED"
+    },
+    {
+      "id": "d-south-own-credential",
+      "title": "d-south-own-credential",
+      "pass": true,
+      "detail": "allowed:INDEPENDENT_CREDENTIAL"
+    },
+    {
+      "id": "cp-verify-a-21",
+      "title": "现场按旧凭条 RA 核对 A（verifyRackClaim）",
+      "pass": true,
+      "detail": "valid"
+    },
+    {
+      "id": "cp-swap-a",
+      "title": "N1↔N2 换槽控制后重新核对 A 的原位置",
+      "pass": true,
+      "detail": "stale-position"
+    },
+    {
+      "id": "wrong-adapter-c-engine-denied",
+      "title": "wrong-adapter-c-engine-denied",
+      "pass": true,
+      "detail": "blocked:ADAPTER_WRONG_LABEL owner=B"
+    },
+    {
+      "id": "wrong-adapter-c-device-409",
+      "title": "wrong-adapter-c-device-409",
+      "pass": true,
+      "detail": "device status=409"
+    },
+    {
+      "id": "wrong-adapter-c-not-observed",
+      "title": "wrong-adapter-c-not-observed",
+      "pass": true,
+      "detail": "phase=accepted receipt=null"
+    },
+    {
+      "id": "unrack-a-accepted",
+      "title": "unrack-a-accepted",
+      "pass": true,
+      "detail": "phase=accepted"
+    },
+    {
+      "id": "a-physical-detached",
+      "title": "a-physical-detached",
+      "pass": true,
+      "detail": "{\"proof\":\"left-A\",\"slot\":\"N1\"}"
+    },
+    {
+      "id": "cp-detach-a-30",
+      "title": "A 物理取下（unrack 回证 left-A）",
+      "pass": true,
+      "detail": "removed"
+    },
+    {
+      "id": "a-removal-not-return",
+      "title": "a-removal-not-return",
+      "pass": true,
+      "detail": "取下回证存在但无借方退回凭证，RA 旧借用继续挂账可查"
+    },
+    {
+      "id": "accept-style-accepted",
+      "title": "accept-style-accepted",
+      "pass": true,
+      "detail": "phase=accepted"
+    },
+    {
+      "id": "b-style-cross-accepted",
+      "title": "b-style-cross-accepted",
+      "pass": true,
+      "detail": "{\"style\":3,\"replaces\":\"SB2\"}"
+    },
+    {
+      "id": "cp-south-35",
+      "title": "拿到交叉确认后南站复借成立",
+      "pass": true,
+      "detail": "allowed:SOUTH_STYLE_ACCEPTED"
+    },
+    {
+      "id": "rack-reboot-409-old-boot",
+      "title": "rack-reboot-409-old-boot",
+      "pass": true,
+      "detail": "旧 boot=1 请求返回 409 并给出新 boot=2"
+    },
+    {
+      "id": "old-gateway-replay-merged",
+      "title": "old-gateway-replay-merged",
+      "pass": true,
+      "detail": "duplicated=true observations=2"
+    },
+    {
+      "id": "south-prior-applications-replay",
+      "title": "south-prior-applications-replay",
+      "pass": true,
+      "detail": "dispatch=200 accept=200/observed"
+    },
+    {
+      "id": "b-final-display-8",
+      "title": "b-final-display-8",
+      "pass": true,
+      "detail": "B 最终显示=8/style3"
+    },
+    {
+      "id": "sb2-not-reactivated",
+      "title": "sb2-not-reactivated",
+      "pass": true,
+      "detail": "SB2 保留=true 取代告警=true B复借=allowed/SOUTH_STYLE_ACCEPTED grant取代=SB2"
+    },
+    {
+      "id": "invariant-no-duplicate-number",
+      "title": "invariant-no-duplicate-number",
+      "pass": true,
+      "detail": "conflicts=0, B-under-3=true"
+    },
+    {
+      "id": "late-old-display-ignored",
+      "title": "late-old-display-ignored",
+      "pass": true,
+      "detail": "lateOldDisplay 被标记为陈旧重放，不改变当前范围"
+    },
+    {
+      "id": "cp-late-replay",
+      "title": "旧网关恢复重报同一短码/旧样式控制",
+      "pass": true,
+      "detail": "stale-ignored"
+    },
+    {
+      "id": "d-independent-final",
+      "title": "d-independent-final",
+      "pass": true,
+      "detail": "allowed:INDEPENDENT_CREDENTIAL"
+    },
+    {
+      "id": "a-final-removed-state",
+      "title": "a-final-removed-state",
+      "pass": true,
+      "detail": "blocked:PHYSICALLY_REMOVED"
+    },
+    {
+      "id": "a-portable-offrack-blocked-after-detach",
+      "title": "a-portable-offrack-blocked-after-detach",
+      "pass": true,
+      "detail": "blocked:PHYSICALLY_REMOVED"
+    },
+    {
+      "id": "d-not-visible-on-north-rack",
+      "title": "d-not-visible-on-north-rack",
+      "pass": true,
+      "detail": "blocked:LOCATION_OUT_OF_READER_SCOPE"
+    },
+    {
+      "id": "wrong-adapter-c-final",
+      "title": "wrong-adapter-c-final",
+      "pass": true,
+      "detail": "blocked:ADAPTER_WRONG_LABEL"
+    },
+    {
+      "id": "all-checkpoints-match-plan",
+      "title": "all-checkpoints-match-plan",
+      "pass": true,
+      "detail": "11 个核对点全部符合计划"
+    }
+  ],
+  "scope": {
+    "atMinute": null,
+    "labels": {
+      "A": {
+        "label": "A",
+        "detail": "row1",
+        "dictionaryStyle": 1,
+        "currentDisplay": {
+          "short": "3",
+          "style": 1,
+          "adopted": false,
+          "evidenceId": null
+        },
+        "placement": {
+          "rack": "northRack",
+          "slot": "N1",
+          "status": "removed",
+          "proof": "left-A",
+          "evidenceId": "f0011"
+        },
+        "adapter": {
+          "adapter": null,
+          "attached": false,
+          "returned": false
+        },
+        "credentials": [
+          {
+            "kind": "ticket",
+            "id": "RA",
+            "minute": 1,
+            "status": null
+          },
+          {
+            "kind": "physicalRemoved",
+            "id": "f0011",
+            "minute": 30,
+            "status": null
+          }
+        ],
+        "decisions": {
+          "northRack": {
+            "onrack": {
+              "label": "A",
+              "reader": "northRack",
+              "intent": "onrack",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "PHYSICALLY_REMOVED",
+              "reasons": [
+                {
+                  "code": "PHYSICALLY_REMOVED",
+                  "message": "A 已在槽位 N1 被物理取下（回证 left-A），固定架不再能按原槽位确认在架"
+                }
+              ],
+              "evidence": [
+                "f0011"
+              ],
+              "candidates": [],
+              "number": "3",
+              "scope": "on-rack",
+              "conditions": [],
+              "viewTokens": {
+                "rack": "northRack",
+                "slot": "N1",
+                "short": "3"
+              }
+            }
+          },
+          "P": {
+            "offrack": {
+              "label": "A",
+              "reader": "P",
+              "intent": "offrack",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "PHYSICALLY_REMOVED",
+              "reasons": [
+                {
+                  "code": "PHYSICALLY_REMOVED",
+                  "message": "A 的物理取下已有架位回证（proof=left-A）：脱架事实已由 unrack 取证，不能再登记同编号的新脱架申请；物理取下不等于借方退回"
+                }
+              ],
+              "evidence": [],
+              "candidates": [],
+              "number": "3",
+              "scope": "old-station-offrack",
+              "conditions": [],
+              "viewTokens": {
+                "short": "3"
+              }
+            },
+            "return": {
+              "label": "A",
+              "reader": "P",
+              "intent": "return",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "NO_ACTIVE_OFFRACK",
+              "reasons": [
+                {
+                  "code": "NO_ACTIVE_OFFRACK",
+                  "message": "A 在 当前 之前没有已受理的脱架分配，不能提出回借；物理退回仍需独立回证"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "A",
+                  "tokens": {
+                    "short": "3",
+                    "adapter": null
+                  },
+                  "placement": "removed"
+                }
+              ],
+              "number": "3",
+              "scope": "portable-return",
+              "conditions": [],
+              "viewTokens": {
+                "short": "3"
+              }
+            }
+          },
+          "Q": {
+            "offrack": {
+              "label": "A",
+              "reader": "Q",
+              "intent": "offrack",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "PHYSICALLY_REMOVED",
+              "reasons": [
+                {
+                  "code": "PHYSICALLY_REMOVED",
+                  "message": "A 的物理取下已有架位回证（proof=left-A）：脱架事实已由 unrack 取证，不能再登记同编号的新脱架申请；物理取下不等于借方退回"
+                }
+              ],
+              "evidence": [],
+              "candidates": [],
+              "number": "3",
+              "scope": "old-station-offrack",
+              "conditions": [],
+              "viewTokens": {
+                "short": "3"
+              }
+            },
+            "return": {
+              "label": "A",
+              "reader": "Q",
+              "intent": "return",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "NO_ACTIVE_OFFRACK",
+              "reasons": [
+                {
+                  "code": "NO_ACTIVE_OFFRACK",
+                  "message": "A 在 当前 之前没有已受理的脱架分配，不能提出回借；物理退回仍需独立回证"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "A",
+                  "tokens": {
+                    "short": "3"
+                  },
+                  "placement": "removed"
+                }
+              ],
+              "number": "3",
+              "scope": "portable-return",
+              "conditions": [],
+              "viewTokens": {
+                "short": "3"
+              }
+            }
+          },
+          "south": {
+            "use": {
+              "label": "A",
+              "reader": "south",
+              "intent": "use",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "STYLE_NOT_CROSS_CONFIRMED",
+              "reasons": [
+                {
+                  "code": "STYLE_NOT_CROSS_CONFIRMED",
+                  "message": "南站没有 A 当前 (detail=row1, styleRevision=1) 的有效承认凭证"
+                }
+              ],
+              "evidence": [],
+              "candidates": [],
+              "number": null,
+              "scope": "south-use",
+              "conditions": [],
+              "viewTokens": {
+                "detail": "row1",
+                "styleRevision": 1
+              }
+            },
+            "relend": {
+              "label": "A",
+              "reader": "south",
+              "intent": "relend",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "STYLE_NOT_CROSS_CONFIRMED",
+              "reasons": [
+                {
+                  "code": "STYLE_NOT_CROSS_CONFIRMED",
+                  "message": "A 物理当前样式为 1（架侧实施回证 ?），但南站字典只承认已签旧版样式（无旧版审批）；改版的新样式必须拿到 styleAccepted 交叉确认后，新站复借才受理"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "A",
+                  "detail": "row1",
+                  "styleRevision": 1
+                }
+              ],
+              "number": null,
+              "scope": "south-relend",
+              "conditions": [],
+              "viewTokens": {
+                "detail": "row1",
+                "styleRevision": 1
+              }
+            }
+          }
+        },
+        "statement": "A：当前显示短码 3（style 1，字典/读数），占位 northRack / N1（removed）；固定架在架：不可用（PHYSICALLY_REMOVED）；P 脱架：blocked（3）；Q 脱架：blocked（3）；南站：blocked（STYLE_NOT_CROSS_CONFIRMED）"
+      },
+      "B": {
+        "label": "B",
+        "detail": "row2",
+        "dictionaryStyle": 2,
+        "currentDisplay": {
+          "short": "8",
+          "style": 3,
+          "adopted": true,
+          "evidenceId": "f0005",
+          "evidenceKey": "known"
+        },
+        "placement": {
+          "rack": "northRack",
+          "slot": "N2",
+          "status": "confirmed",
+          "proof": null,
+          "evidenceId": "f0005"
+        },
+        "adapter": {
+          "adapter": "K",
+          "attached": true,
+          "returned": false,
+          "supported": [
+            "P"
+          ],
+          "evidenceId": "f0006"
+        },
+        "credentials": [
+          {
+            "kind": "approval",
+            "id": "SB2",
+            "minute": 2,
+            "status": null
+          },
+          {
+            "kind": "receipt",
+            "id": "RB",
+            "minute": 11,
+            "status": null
+          },
+          {
+            "kind": "scopeApplication",
+            "id": "RELEND-B-v1",
+            "minute": 17,
+            "status": "held-pending-cross-confirmation"
+          },
+          {
+            "kind": "styleAccepted",
+            "id": "XCF-B-3",
+            "minute": 35,
+            "status": null,
+            "replaces": "SB2"
+          },
+          {
+            "kind": "scopeApplication",
+            "id": "RELEND-B-v2",
+            "minute": 35,
+            "status": "accepted",
+            "replaces": "SB2"
+          }
+        ],
+        "decisions": {
+          "northRack": {
+            "onrack": {
+              "label": "B",
+              "reader": "northRack",
+              "intent": "onrack",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "SLOT_BINDING_OK",
+              "reasons": [
+                {
+                  "code": "SLOT_BINDING_OK",
+                  "message": "固定架按 (northRack, N2) 与短码 8 确认 B；同架其他实体即使同短码也由槽位区分"
+                }
+              ],
+              "evidence": [
+                "f0005"
+              ],
+              "candidates": [
+                {
+                  "label": "B",
+                  "slot": "N2",
+                  "short": "8"
+                }
+              ],
+              "number": "8",
+              "scope": "on-rack",
+              "conditions": [],
+              "viewTokens": {
+                "rack": "northRack",
+                "slot": "N2",
+                "short": "8"
+              }
+            }
+          },
+          "P": {
+            "offrack": {
+              "label": "B",
+              "reader": "P",
+              "intent": "offrack",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "OFFRACK_PROPOSAL_OK",
+              "reasons": [
+                {
+                  "code": "ADAPTER_JOINT_READING",
+                  "message": "P 取得联合读数 {short:8, adapter:K}，标记与短码共同唯一确认 B"
+                },
+                {
+                  "code": "OFFRACK_PROPOSAL_OK",
+                  "message": "P 可凭唯一读数为 B 提出脱架转借（旧站班内范围，编号 8，联合标记 K）"
+                }
+              ],
+              "evidence": [
+                "f0005",
+                "f0006"
+              ],
+              "candidates": [
+                {
+                  "label": "B",
+                  "tokens": {
+                    "short": "8",
+                    "adapter": "K"
+                  },
+                  "placement": "confirmed"
+                }
+              ],
+              "number": "8",
+              "scope": "old-station-offrack",
+              "conditions": [
+                {
+                  "code": "ADAPTER_RETURN_REQUIRED_BEFORE_SOUTH",
+                  "message": "班内可携带可拆标记 K 配合 P；它是旧站所有，移交南站前须物理拆下交回旧站，Q 等其他旧终端始终认不了它"
+                }
+              ],
+              "viewTokens": {
+                "short": "8",
+                "adapter": "K"
+              }
+            },
+            "return": {
+              "label": "B",
+              "reader": "P",
+              "intent": "return",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "RETURN_PROPOSAL_OK",
+              "reasons": [
+                {
+                  "code": "ADAPTER_JOINT_READING",
+                  "message": "P 取得联合读数 {short:8, adapter:K}，标记与短码共同唯一确认 B"
+                },
+                {
+                  "code": "RETURN_PROPOSAL_OK",
+                  "message": "P 以短码 8+标记K 联合读数再次确认 B，可登记回借/回架申请；实际退回以借方退回与架位回证为准"
+                }
+              ],
+              "evidence": [
+                "f0005",
+                "f0006"
+              ],
+              "candidates": [
+                {
+                  "label": "B",
+                  "tokens": {
+                    "short": "8",
+                    "adapter": "K"
+                  },
+                  "placement": "confirmed"
+                }
+              ],
+              "number": "8",
+              "scope": "old-station-return",
+              "conditions": [],
+              "viewTokens": {
+                "short": "8",
+                "adapter": "K"
+              }
+            }
+          },
+          "Q": {
+            "offrack": {
+              "label": "B",
+              "reader": "Q",
+              "intent": "offrack",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "OFFRACK_PROPOSAL_OK",
+              "reasons": [
+                {
+                  "code": "ADAPTER_INVISIBLE_TO_READER",
+                  "message": "Q 只能读普通短点阵，认不了转接标记 K；本次依靠改版后的唯一备用短码 8 识别 B"
+                },
+                {
+                  "code": "OFFRACK_PROPOSAL_OK",
+                  "message": "Q 可凭唯一读数为 B 提出脱架转借（旧站班内范围，编号 8）"
+                }
+              ],
+              "evidence": [
+                "f0005"
+              ],
+              "candidates": [
+                {
+                  "label": "B",
+                  "tokens": {
+                    "short": "8"
+                  },
+                  "placement": "confirmed"
+                }
+              ],
+              "number": "8",
+              "scope": "old-station-offrack",
+              "conditions": [
+                {
+                  "code": "ADAPTER_RETURN_REQUIRED_BEFORE_SOUTH",
+                  "message": "班内可携带可拆标记 K 配合 P；它是旧站所有，移交南站前须物理拆下交回旧站，Q 等其他旧终端始终认不了它"
+                }
+              ],
+              "viewTokens": {
+                "short": "8"
+              }
+            },
+            "return": {
+              "label": "B",
+              "reader": "Q",
+              "intent": "return",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "RETURN_PROPOSAL_OK",
+              "reasons": [
+                {
+                  "code": "ADAPTER_INVISIBLE_TO_READER",
+                  "message": "Q 只能读普通短点阵，认不了转接标记 K；本次依靠改版后的唯一备用短码 8 识别 B"
+                },
+                {
+                  "code": "RETURN_PROPOSAL_OK",
+                  "message": "Q 以短码 8再次确认 B，可登记回借/回架申请；实际退回以借方退回与架位回证为准"
+                }
+              ],
+              "evidence": [
+                "f0005"
+              ],
+              "candidates": [
+                {
+                  "label": "B",
+                  "tokens": {
+                    "short": "8"
+                  },
+                  "placement": "confirmed"
+                }
+              ],
+              "number": "8",
+              "scope": "old-station-return",
+              "conditions": [],
+              "viewTokens": {
+                "short": "8"
+              }
+            }
+          },
+          "south": {
+            "use": {
+              "label": "B",
+              "reader": "south",
+              "intent": "use",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "SOUTH_STYLE_ACCEPTED",
+              "reasons": [
+                {
+                  "code": "OLD_STYLE_SUPERSEDED",
+                  "message": "南站当前承认 B 的样式 3（交叉确认 XCF-B-3，取代 SB2）；旧审批仍可查但不是当前授权"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "B",
+                  "detail": "row2",
+                  "styleRevision": 3
+                }
+              ],
+              "number": null,
+              "scope": "south-cross-confirmed",
+              "conditions": [],
+              "viewTokens": {
+                "detail": "row2",
+                "styleRevision": 3
+              },
+              "grant": {
+                "credentialId": "XCF-B-3",
+                "style": 3,
+                "replaces": "SB2"
+              }
+            },
+            "relend": {
+              "label": "B",
+              "reader": "south",
+              "intent": "relend",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "SOUTH_STYLE_ACCEPTED",
+              "reasons": [
+                {
+                  "code": "OLD_STYLE_SUPERSEDED",
+                  "message": "新样式 3 已由交叉确认 XCF-B-3 承认并取代旧版审批 SB2；晚到的旧样式重传不得恢复 SB2 的当前授权"
+                },
+                {
+                  "code": "SOUTH_STYLE_ACCEPTED",
+                  "message": "南站按 (detail=row2, styleRevision=3) 受理 B 的重新申请使用范围（凭证 XCF-B-3）"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "B",
+                  "detail": "row2",
+                  "styleRevision": 3
+                }
+              ],
+              "number": null,
+              "scope": "south-cross-confirmed-relend",
+              "conditions": [
+                {
+                  "code": "ADAPTER_RETURN_REQUIRED_BEFORE_SOUTH",
+                  "message": "转接标记 K 是旧站财产，移交南站前必须物理拆下并交回旧站；目前只有附着回证，没有交回凭证"
+                }
+              ],
+              "viewTokens": {
+                "detail": "row2",
+                "styleRevision": 3
+              },
+              "grant": {
+                "credentialId": "XCF-B-3",
+                "style": 3,
+                "replaces": "SB2"
+              }
+            }
+          }
+        },
+        "statement": "B：当前显示短码 8（style 3，已有实施回证），占位 northRack / N2（confirmed）；固定架在架：可按槽位使用；P 脱架：allowed（8；条件:ADAPTER_RETURN_REQUIRED_BEFORE_SOUTH）；Q 脱架：allowed（8）；南站：allowed（SOUTH_STYLE_ACCEPTED）；转接标记 K 在身，仅 P 可联合读数"
+      },
+      "C": {
+        "label": "C",
+        "detail": "row3",
+        "dictionaryStyle": 1,
+        "currentDisplay": {
+          "short": "4",
+          "style": 1,
+          "adopted": false,
+          "evidenceId": null
+        },
+        "placement": {
+          "rack": "northRack",
+          "slot": "N3",
+          "status": "dictionary",
+          "proof": null,
+          "evidenceId": null
+        },
+        "adapter": {
+          "adapter": null,
+          "attached": false,
+          "returned": false
+        },
+        "credentials": [],
+        "decisions": {
+          "northRack": {
+            "onrack": {
+              "label": "C",
+              "reader": "northRack",
+              "intent": "onrack",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "SLOT_BINDING_OK",
+              "reasons": [
+                {
+                  "code": "SLOT_BINDING_OK",
+                  "message": "固定架按 (northRack, N3) 与短码 4 确认 C；同架其他实体即使同短码也由槽位区分"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "C",
+                  "slot": "N3",
+                  "short": "4"
+                }
+              ],
+              "number": "4",
+              "scope": "on-rack",
+              "conditions": [],
+              "viewTokens": {
+                "rack": "northRack",
+                "slot": "N3",
+                "short": "4"
+              }
+            }
+          },
+          "P": {
+            "offrack": {
+              "label": "C",
+              "reader": "P",
+              "intent": "offrack",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "OFFRACK_PROPOSAL_OK",
+              "reasons": [
+                {
+                  "code": "DICTIONARY_STANDING",
+                  "message": "C 凭旧站字典在位记录 (northRack/N3/4) 继续按各自旧凭证使用"
+                },
+                {
+                  "code": "OFFRACK_PROPOSAL_OK",
+                  "message": "P 可凭唯一读数为 C 提出脱架转借（旧站班内范围，编号 4）"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "C",
+                  "tokens": {
+                    "short": "4",
+                    "adapter": null
+                  },
+                  "placement": "dictionary"
+                }
+              ],
+              "number": "4",
+              "scope": "old-station-offrack",
+              "conditions": [],
+              "viewTokens": {
+                "short": "4"
+              }
+            },
+            "return": {
+              "label": "C",
+              "reader": "P",
+              "intent": "return",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "NO_ACTIVE_OFFRACK",
+              "reasons": [
+                {
+                  "code": "NO_ACTIVE_OFFRACK",
+                  "message": "C 在 当前 之前没有已受理的脱架分配，不能提出回借；物理退回仍需独立回证"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "C",
+                  "tokens": {
+                    "short": "4",
+                    "adapter": null
+                  },
+                  "placement": "dictionary"
+                }
+              ],
+              "number": "4",
+              "scope": "portable-return",
+              "conditions": [],
+              "viewTokens": {
+                "short": "4"
+              }
+            }
+          },
+          "Q": {
+            "offrack": {
+              "label": "C",
+              "reader": "Q",
+              "intent": "offrack",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "OFFRACK_PROPOSAL_OK",
+              "reasons": [
+                {
+                  "code": "DICTIONARY_STANDING",
+                  "message": "C 凭旧站字典在位记录 (northRack/N3/4) 继续按各自旧凭证使用"
+                },
+                {
+                  "code": "OFFRACK_PROPOSAL_OK",
+                  "message": "Q 可凭唯一读数为 C 提出脱架转借（旧站班内范围，编号 4）"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "C",
+                  "tokens": {
+                    "short": "4"
+                  },
+                  "placement": "dictionary"
+                }
+              ],
+              "number": "4",
+              "scope": "old-station-offrack",
+              "conditions": [],
+              "viewTokens": {
+                "short": "4"
+              }
+            },
+            "return": {
+              "label": "C",
+              "reader": "Q",
+              "intent": "return",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "NO_ACTIVE_OFFRACK",
+              "reasons": [
+                {
+                  "code": "NO_ACTIVE_OFFRACK",
+                  "message": "C 在 当前 之前没有已受理的脱架分配，不能提出回借；物理退回仍需独立回证"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "C",
+                  "tokens": {
+                    "short": "4"
+                  },
+                  "placement": "dictionary"
+                }
+              ],
+              "number": "4",
+              "scope": "portable-return",
+              "conditions": [],
+              "viewTokens": {
+                "short": "4"
+              }
+            }
+          },
+          "south": {
+            "use": {
+              "label": "C",
+              "reader": "south",
+              "intent": "use",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "STYLE_NOT_CROSS_CONFIRMED",
+              "reasons": [
+                {
+                  "code": "STYLE_NOT_CROSS_CONFIRMED",
+                  "message": "南站没有 C 当前 (detail=row3, styleRevision=1) 的有效承认凭证"
+                }
+              ],
+              "evidence": [],
+              "candidates": [],
+              "number": null,
+              "scope": "south-use",
+              "conditions": [],
+              "viewTokens": {
+                "detail": "row3",
+                "styleRevision": 1
+              }
+            },
+            "relend": {
+              "label": "C",
+              "reader": "south",
+              "intent": "relend",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "STYLE_NOT_CROSS_CONFIRMED",
+              "reasons": [
+                {
+                  "code": "STYLE_NOT_CROSS_CONFIRMED",
+                  "message": "C 物理当前样式为 1（架侧实施回证 ?），但南站字典只承认已签旧版样式（无旧版审批）；改版的新样式必须拿到 styleAccepted 交叉确认后，新站复借才受理"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "C",
+                  "detail": "row3",
+                  "styleRevision": 1
+                }
+              ],
+              "number": null,
+              "scope": "south-relend",
+              "conditions": [],
+              "viewTokens": {
+                "detail": "row3",
+                "styleRevision": 1
+              }
+            }
+          }
+        },
+        "statement": "C：当前显示短码 4（style 1，字典/读数），占位 northRack / N3（dictionary）；固定架在架：可按槽位使用；P 脱架：allowed（4）；Q 脱架：allowed（4）；南站：blocked（STYLE_NOT_CROSS_CONFIRMED）"
+      },
+      "D": {
+        "label": "D",
+        "detail": "row4",
+        "dictionaryStyle": 7,
+        "currentDisplay": {
+          "short": "5",
+          "style": 7,
+          "adopted": false,
+          "evidenceId": null
+        },
+        "placement": {
+          "rack": "southRack",
+          "slot": "S4",
+          "status": "dictionary",
+          "proof": null,
+          "evidenceId": null
+        },
+        "adapter": {
+          "adapter": null,
+          "attached": false,
+          "returned": false
+        },
+        "credentials": [
+          {
+            "kind": "styleActive",
+            "id": "ACTIVE-D-7",
+            "minute": 17,
+            "status": null
+          }
+        ],
+        "decisions": {
+          "northRack": {
+            "onrack": {
+              "label": "D",
+              "reader": "northRack",
+              "intent": "onrack",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "LOCATION_OUT_OF_READER_SCOPE",
+              "reasons": [
+                {
+                  "code": "LOCATION_OUT_OF_READER_SCOPE",
+                  "message": "固定架读头 northRack 只覆盖 northRack；D 位于 southRack/S4，不在该读头现场范围"
+                }
+              ],
+              "evidence": [],
+              "candidates": [],
+              "number": "5",
+              "scope": "on-rack",
+              "conditions": [],
+              "viewTokens": {
+                "rack": "southRack",
+                "slot": "S4",
+                "short": "5"
+              }
+            }
+          },
+          "P": {
+            "offrack": {
+              "label": "D",
+              "reader": "P",
+              "intent": "offrack",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "LOCATION_OUT_OF_READER_SCOPE",
+              "reasons": [
+                {
+                  "code": "LOCATION_OUT_OF_READER_SCOPE",
+                  "message": "P 属于旧站现场，D 的批位在 southRack/S4（南站），该读头读不到它"
+                }
+              ],
+              "evidence": [],
+              "candidates": [],
+              "number": "5",
+              "scope": "portable-identity",
+              "conditions": [],
+              "viewTokens": {
+                "short": "5"
+              }
+            },
+            "return": {
+              "label": "D",
+              "reader": "P",
+              "intent": "return",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "LOCATION_OUT_OF_READER_SCOPE",
+              "reasons": [
+                {
+                  "code": "LOCATION_OUT_OF_READER_SCOPE",
+                  "message": "P 属于旧站现场，D 的批位在 southRack/S4（南站），该读头读不到它"
+                }
+              ],
+              "evidence": [],
+              "candidates": [],
+              "number": "5",
+              "scope": "portable-identity",
+              "conditions": [],
+              "viewTokens": {
+                "short": "5"
+              }
+            }
+          },
+          "Q": {
+            "offrack": {
+              "label": "D",
+              "reader": "Q",
+              "intent": "offrack",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "LOCATION_OUT_OF_READER_SCOPE",
+              "reasons": [
+                {
+                  "code": "LOCATION_OUT_OF_READER_SCOPE",
+                  "message": "Q 属于旧站现场，D 的批位在 southRack/S4（南站），该读头读不到它"
+                }
+              ],
+              "evidence": [],
+              "candidates": [],
+              "number": "5",
+              "scope": "portable-identity",
+              "conditions": [],
+              "viewTokens": {
+                "short": "5"
+              }
+            },
+            "return": {
+              "label": "D",
+              "reader": "Q",
+              "intent": "return",
+              "atMinute": null,
+              "verdict": "blocked",
+              "code": "LOCATION_OUT_OF_READER_SCOPE",
+              "reasons": [
+                {
+                  "code": "LOCATION_OUT_OF_READER_SCOPE",
+                  "message": "Q 属于旧站现场，D 的批位在 southRack/S4（南站），该读头读不到它"
+                }
+              ],
+              "evidence": [],
+              "candidates": [],
+              "number": "5",
+              "scope": "portable-identity",
+              "conditions": [],
+              "viewTokens": {
+                "short": "5"
+              }
+            }
+          },
+          "south": {
+            "use": {
+              "label": "D",
+              "reader": "south",
+              "intent": "use",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "INDEPENDENT_CREDENTIAL",
+              "reasons": [
+                {
+                  "code": "INDEPENDENT_CREDENTIAL",
+                  "message": "D 凭自身独立样式生效记录（ACTIVE-D-7，detail=row4, style 7）在南站继续使用，不随 B 的样式替换链改变"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "D",
+                  "detail": "row4",
+                  "styleRevision": 7
+                }
+              ],
+              "number": null,
+              "scope": "south-independent",
+              "conditions": [],
+              "viewTokens": {
+                "detail": "row4",
+                "styleRevision": 7
+              },
+              "grant": {
+                "credentialId": "ACTIVE-D-7",
+                "style": 7,
+                "replaces": null
+              }
+            },
+            "relend": {
+              "label": "D",
+              "reader": "south",
+              "intent": "relend",
+              "atMinute": null,
+              "verdict": "allowed",
+              "code": "SOUTH_STYLE_ACCEPTED",
+              "reasons": [
+                {
+                  "code": "SOUTH_STYLE_ACCEPTED",
+                  "message": "南站按 (detail=row4, styleRevision=7) 受理 D 的重新申请使用范围（凭证 ACTIVE-D-7）"
+                }
+              ],
+              "evidence": [],
+              "candidates": [
+                {
+                  "label": "D",
+                  "detail": "row4",
+                  "styleRevision": 7
+                }
+              ],
+              "number": null,
+              "scope": "south-independent",
+              "conditions": [],
+              "viewTokens": {
+                "detail": "row4",
+                "styleRevision": 7
+              },
+              "grant": {
+                "credentialId": "ACTIVE-D-7",
+                "style": 7,
+                "replaces": null
+              }
+            }
+          }
+        },
+        "statement": "D：当前显示短码 5（style 7，字典/读数），占位 southRack / S4（dictionary）；固定架在架：不可用（LOCATION_OUT_OF_READER_SCOPE）；P 脱架：blocked（5）；Q 脱架：blocked（5）；南站：allowed（INDEPENDENT_CREDENTIAL）"
+      }
+    },
+    "readers": [
+      "northRack",
+      "P",
+      "Q",
+      "south"
+    ],
+    "allocations": [
+      {
+        "proposalId": "PROP-cp-p-15b",
+        "label": "B",
+        "reader": "P",
+        "number": "8",
+        "adapter": "K",
+        "minute": 15,
+        "status": "active"
+      },
+      {
+        "proposalId": "PROP-cp-q-16",
+        "label": "B",
+        "reader": "Q",
+        "number": "8",
+        "adapter": null,
+        "minute": 16,
+        "status": "active"
+      }
+    ],
+    "allocationConflicts": [],
+    "alerts": [
+      {
+        "level": "warn",
+        "code": "SLOT_EVIDENCE_STALE",
+        "message": "换槽控制 [\"N1\",\"N2\"]：受影响槽位的占位绑定需固定读头重新确认；A 的 RA 原位置核对见 verifyClaim"
+      },
+      {
+        "level": "error",
+        "code": "ADAPTER_WRONG_LABEL",
+        "message": "错挂标记控制：标记 K 不属于 C；已拒绝该绑定"
+      },
+      {
+        "level": "warn",
+        "code": "REMOVAL_WITHOUT_RETURN",
+        "message": "A 物理取下已有回证（proof=left-A），但没有借方退回凭证；三者不得互相替代，旧借用仍挂账"
+      },
+      {
+        "level": "info",
+        "code": "OLD_STYLE_SUPERSEDED",
+        "message": "旧版审批 SB2（style 2）已被 XCF-B-3（style 3）交叉确认取代；旧凭条仍可查询，但不得再作为新样式当前授权"
+      },
+      {
+        "level": "warn",
+        "code": "STALE_REPLAY_IGNORED",
+        "message": "晚到/重放的旧显示 {\"label\":\"B\",\"slot\":\"N2\",\"short\":\"3\",\"style\":2} 只作历史证据，不改变当前显示与授权"
+      }
+    ],
+    "stations": {
+      "oldStation": {
+        "name": "旧站（架位传感器与便携端 rack-readers）",
+        "readers": [
+          "northRack",
+          "P",
+          "Q"
+        ],
+        "views": {
+          "northRack": [
+            {
+              "label": "A",
+              "verdict": "blocked",
+              "code": "PHYSICALLY_REMOVED",
+              "number": "3",
+              "tokens": {
+                "rack": "northRack",
+                "slot": "N1",
+                "short": "3"
+              },
+              "scope": "on-rack"
+            },
+            {
+              "label": "B",
+              "verdict": "allowed",
+              "code": "SLOT_BINDING_OK",
+              "number": "8",
+              "tokens": {
+                "rack": "northRack",
+                "slot": "N2",
+                "short": "8"
+              },
+              "scope": "on-rack"
+            },
+            {
+              "label": "C",
+              "verdict": "allowed",
+              "code": "SLOT_BINDING_OK",
+              "number": "4",
+              "tokens": {
+                "rack": "northRack",
+                "slot": "N3",
+                "short": "4"
+              },
+              "scope": "on-rack"
+            },
+            {
+              "label": "D",
+              "verdict": "blocked",
+              "code": "LOCATION_OUT_OF_READER_SCOPE",
+              "number": "5",
+              "tokens": {
+                "rack": "southRack",
+                "slot": "S4",
+                "short": "5"
+              },
+              "scope": "on-rack"
+            }
+          ],
+          "P": [
+            {
+              "label": "A",
+              "verdict": "blocked",
+              "code": "PHYSICALLY_REMOVED",
+              "number": "3",
+              "tokens": {
+                "short": "3"
+              },
+              "scope": "old-station-offrack"
+            },
+            {
+              "label": "B",
+              "verdict": "allowed",
+              "code": "OFFRACK_PROPOSAL_OK",
+              "number": "8",
+              "tokens": {
+                "short": "8",
+                "adapter": "K"
+              },
+              "scope": "old-station-offrack"
+            },
+            {
+              "label": "C",
+              "verdict": "allowed",
+              "code": "OFFRACK_PROPOSAL_OK",
+              "number": "4",
+              "tokens": {
+                "short": "4"
+              },
+              "scope": "old-station-offrack"
+            },
+            {
+              "label": "D",
+              "verdict": "blocked",
+              "code": "LOCATION_OUT_OF_READER_SCOPE",
+              "number": "5",
+              "tokens": {
+                "short": "5"
+              },
+              "scope": "portable-identity"
+            }
+          ],
+          "Q": [
+            {
+              "label": "A",
+              "verdict": "blocked",
+              "code": "PHYSICALLY_REMOVED",
+              "number": "3",
+              "tokens": {
+                "short": "3"
+              },
+              "scope": "old-station-offrack"
+            },
+            {
+              "label": "B",
+              "verdict": "allowed",
+              "code": "OFFRACK_PROPOSAL_OK",
+              "number": "8",
+              "tokens": {
+                "short": "8"
+              },
+              "scope": "old-station-offrack"
+            },
+            {
+              "label": "C",
+              "verdict": "allowed",
+              "code": "OFFRACK_PROPOSAL_OK",
+              "number": "4",
+              "tokens": {
+                "short": "4"
+              },
+              "scope": "old-station-offrack"
+            },
+            {
+              "label": "D",
+              "verdict": "blocked",
+              "code": "LOCATION_OUT_OF_READER_SCOPE",
+              "number": "5",
+              "tokens": {
+                "short": "5"
+              },
+              "scope": "portable-identity"
+            }
+          ]
+        }
+      },
+      "southStation": {
+        "name": "南站（兼容审核和发借台 south-style）",
+        "readers": [
+          "south"
+        ],
+        "views": {
+          "south": [
+            {
+              "label": "A",
+              "verdict": "blocked",
+              "code": "STYLE_NOT_CROSS_CONFIRMED",
+              "number": "3",
+              "tokens": {
+                "detail": "row1",
+                "styleRevision": 1
+              },
+              "scope": "south-use"
+            },
+            {
+              "label": "B",
+              "verdict": "allowed",
+              "code": "SOUTH_STYLE_ACCEPTED",
+              "number": "8",
+              "tokens": {
+                "detail": "row2",
+                "styleRevision": 3
+              },
+              "scope": "south-cross-confirmed-relend"
+            },
+            {
+              "label": "C",
+              "verdict": "blocked",
+              "code": "STYLE_NOT_CROSS_CONFIRMED",
+              "number": "4",
+              "tokens": {
+                "detail": "row3",
+                "styleRevision": 1
+              },
+              "scope": "south-use"
+            },
+            {
+              "label": "D",
+              "verdict": "allowed",
+              "code": "INDEPENDENT_CREDENTIAL",
+              "number": "5",
+              "tokens": {
+                "detail": "row4",
+                "styleRevision": 7
+              },
+              "scope": "south-independent"
+            }
+          ]
+        }
+      }
+    },
+    "invariants": {
+      "noDuplicateOffrackNumber": true,
+      "bNeverOffrackUnderOld3": true,
+      "oldStyleNotReactivated": true
+    }
+  },
+  "ledgerPath": "/workspace/.workbench/ledger.json",
+  "reportPath": "/workspace/.workbench/report.json",
+  "markdownPath": "/workspace/.workbench/scope-report.md"
+}

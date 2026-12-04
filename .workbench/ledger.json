@@ -1,0 +1,1040 @@
+{
+  "format": "label-workbench-ledger/v1",
+  "createdAt": "2026-12-04T01:54:13.576Z",
+  "updatedAt": "2026-12-04T01:54:14.076Z",
+  "materials": {
+    "readers": {
+      "northRack": [
+        "rack",
+        "slot",
+        "short"
+      ],
+      "P": [
+        "short",
+        "adapter"
+      ],
+      "Q": [
+        "short"
+      ],
+      "south": [
+        "detail",
+        "styleRevision"
+      ]
+    },
+    "labels": {
+      "A": {
+        "short": "3",
+        "detail": "row1",
+        "styleRevision": 1,
+        "slot": "N1"
+      },
+      "B": {
+        "short": "3",
+        "detail": "row2",
+        "styleRevision": 2,
+        "slot": "N2"
+      },
+      "C": {
+        "short": "4",
+        "detail": "row3",
+        "styleRevision": 1,
+        "slot": "N3"
+      },
+      "D": {
+        "short": "5",
+        "detail": "row4",
+        "styleRevision": 7,
+        "slot": "S4"
+      }
+    },
+    "options": {
+      "spareShort": "8",
+      "spareAdapter": "K",
+      "styleAcceptedAfter": 35,
+      "adapterAttachAt": 15,
+      "rewriteReadyAt": 15,
+      "onlyOneDisplayModeAtOnce": true
+    },
+    "consumer": {
+      "consumer": "固定架旧凭条",
+      "readback": [
+        "ticket",
+        "rack",
+        "slot",
+        "short",
+        "style"
+      ],
+      "prior": {
+        "ticket": "RA",
+        "rack": "northRack",
+        "slot": "N1",
+        "short": "3",
+        "style": 1
+      },
+      "contract": "原凭条仍能查询。旧站范围随实际槽位和物理标记改变。南站拿回旧版审批时仍须核对该审批当前使用的样式。"
+    },
+    "case": {
+      "readers": {
+        "northRack": [
+          "rack",
+          "slot",
+          "short"
+        ],
+        "P": [
+          "short",
+          "adapter"
+        ],
+        "Q": [
+          "short"
+        ],
+        "south": [
+          "detail",
+          "styleRevision"
+        ]
+      },
+      "labels": {
+        "A": {
+          "short": "3",
+          "detail": "row1",
+          "styleRevision": 1,
+          "slot": "N1"
+        },
+        "B": {
+          "short": "3",
+          "detail": "row2",
+          "styleRevision": 2,
+          "slot": "N2"
+        },
+        "C": {
+          "short": "4",
+          "detail": "row3",
+          "styleRevision": 1,
+          "slot": "N3"
+        },
+        "D": {
+          "short": "5",
+          "detail": "row4",
+          "styleRevision": 7,
+          "slot": "S4"
+        }
+      },
+      "options": {
+        "spareShort": "8",
+        "spareAdapter": "K",
+        "styleAcceptedAfter": 35,
+        "adapterAttachAt": 15,
+        "rewriteReadyAt": 15,
+        "onlyOneDisplayModeAtOnce": true
+      },
+      "history": [
+        [
+          1,
+          "rackClaim",
+          "A",
+          "N1",
+          "RA"
+        ],
+        [
+          2,
+          "approvedStyle",
+          "B",
+          2,
+          "SB2"
+        ]
+      ],
+      "events": [
+        [
+          7,
+          "dispatch",
+          "B",
+          "south",
+          "north"
+        ],
+        [
+          11,
+          "received",
+          "B",
+          "N2",
+          "RB"
+        ],
+        [
+          12,
+          "shown",
+          "B",
+          "N2",
+          "3"
+        ],
+        [
+          13,
+          "askRemovable",
+          "B",
+          "P"
+        ],
+        [
+          16,
+          "askFollowup",
+          "B",
+          "Q"
+        ],
+        [
+          17,
+          "askRelend",
+          "B",
+          "south"
+        ],
+        [
+          21,
+          "verifyRackClaim",
+          "A",
+          "RA"
+        ],
+        [
+          35,
+          "readyToReviewStyle",
+          "south"
+        ]
+      ],
+      "control": {
+        "lateOldDisplay": [
+          "B",
+          "N2",
+          "3",
+          2
+        ],
+        "detach": [
+          "A",
+          "N1"
+        ],
+        "wrongAdapter": "C",
+        "swappedSlots": [
+          "N1",
+          "N2"
+        ],
+        "independentSouthLabel": "D"
+      }
+    }
+  },
+  "devices": {
+    "rack": {
+      "source": "rack-readers",
+      "role": "架位传感器和便携端",
+      "boot": 2,
+      "wire": "object",
+      "commands": [
+        "attach-adapter",
+        "rewrite",
+        "unrack"
+      ],
+      "url": "http://127.0.0.1:36801",
+      "lastSeenAt": "2026-12-04T01:54:14.052Z"
+    },
+    "south": {
+      "source": "south-style",
+      "role": "南站兼容审核和发借台",
+      "boot": 2,
+      "wire": "lines",
+      "commands": [
+        "accept-style",
+        "dispatch"
+      ],
+      "url": "http://127.0.0.1:41405",
+      "lastSeenAt": "2026-12-04T01:54:14.049Z"
+    }
+  },
+  "facts": [
+    {
+      "id": "f0001",
+      "dedupeKey": "ticket:RA",
+      "createdAt": "2026-12-04T01:54:13.747Z",
+      "observations": [],
+      "kind": "ticket",
+      "credentialId": "RA",
+      "issuer": "old-station-rack-readers",
+      "source": "inputs/consumer.json + inputs/case.json history",
+      "minute": 1,
+      "label": "A",
+      "rack": "northRack",
+      "slot": "N1",
+      "short": "3",
+      "style": 1,
+      "readback": [
+        "ticket",
+        "rack",
+        "slot",
+        "short",
+        "style"
+      ],
+      "note": "原凭条仍能查询。旧站范围随实际槽位和物理标记改变。南站拿回旧版审批时仍须核对该审批当前使用的样式。"
+    },
+    {
+      "id": "f0002",
+      "dedupeKey": "approval:B:2:SB2",
+      "createdAt": "2026-12-04T01:54:13.747Z",
+      "observations": [
+        {
+          "boot": 2,
+          "seq": 1,
+          "key": "style-2",
+          "kind": "approvedStyle",
+          "commandId": null,
+          "at": "2026-12-04T01:54:14.032Z"
+        }
+      ],
+      "kind": "approval",
+      "credentialId": "SB2",
+      "issuer": "south-style",
+      "source": "inputs/case.json history",
+      "minute": 2,
+      "label": "B",
+      "style": 2,
+      "detail": "row2",
+      "scope": "signed-old-style"
+    },
+    {
+      "id": "f0003",
+      "dedupeKey": "receipt:B:northRack:N2",
+      "createdAt": "2026-12-04T01:54:13.779Z",
+      "observations": [
+        {
+          "boot": 1,
+          "seq": 1,
+          "key": "known",
+          "kind": "received",
+          "commandId": "wb-dispatch-B",
+          "at": "2026-12-04T01:54:13.779Z"
+        },
+        {
+          "boot": 2,
+          "seq": null,
+          "key": "known",
+          "kind": "received",
+          "commandId": "wb-dispatch-B",
+          "at": "2026-12-04T01:54:14.051Z"
+        }
+      ],
+      "source": "device:south-style",
+      "deviceSource": "south-style",
+      "minute": 11,
+      "key": "known",
+      "seq": 1,
+      "credentialId": "RB",
+      "kind": "receipt",
+      "issuer": "south-dispatch",
+      "label": "B",
+      "rack": "northRack",
+      "slot": "N2"
+    },
+    {
+      "id": "f0004",
+      "dedupeKey": "rackDisplay:rack-readers:collision",
+      "createdAt": "2026-12-04T01:54:13.796Z",
+      "observations": [
+        {
+          "boot": 1,
+          "seq": 1,
+          "key": "collision",
+          "kind": "rackDisplay",
+          "commandId": null,
+          "at": "2026-12-04T01:54:13.796Z"
+        },
+        {
+          "boot": 2,
+          "seq": 1,
+          "key": "collision",
+          "kind": "rackDisplay",
+          "commandId": null,
+          "at": "2026-12-04T01:54:14.007Z"
+        }
+      ],
+      "source": "device:rack-readers",
+      "deviceSource": "rack-readers",
+      "minute": 12,
+      "key": "collision",
+      "seq": 1,
+      "kind": "rackDisplay",
+      "rack": "northRack",
+      "displays": {
+        "rack": "northRack",
+        "A": [
+          "N1",
+          "3"
+        ],
+        "B": [
+          "N2",
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "f0005",
+      "dedupeKey": "styleApplied:B:known",
+      "createdAt": "2026-12-04T01:54:13.827Z",
+      "observations": [
+        {
+          "boot": 1,
+          "seq": 2,
+          "key": "known",
+          "kind": "styleApplied",
+          "commandId": "wb-rewrite-B",
+          "at": "2026-12-04T01:54:13.827Z"
+        },
+        {
+          "boot": 2,
+          "seq": null,
+          "key": "known",
+          "kind": "styleApplied",
+          "commandId": "wb-rewrite-B",
+          "at": "2026-12-04T01:54:14.002Z"
+        }
+      ],
+      "source": "device:rack-readers",
+      "deviceSource": "rack-readers",
+      "minute": 15,
+      "key": "known",
+      "seq": 2,
+      "kind": "styleApplied",
+      "label": "B",
+      "slot": "N2",
+      "short": "8",
+      "style": 3
+    },
+    {
+      "id": "f0006",
+      "dedupeKey": "adapterAttached:B:K",
+      "createdAt": "2026-12-04T01:54:13.856Z",
+      "observations": [
+        {
+          "boot": 1,
+          "seq": 3,
+          "key": "adapter",
+          "kind": "adapterAttached",
+          "commandId": "wb-attach-K-B",
+          "at": "2026-12-04T01:54:13.856Z"
+        },
+        {
+          "boot": 2,
+          "seq": null,
+          "key": "adapter",
+          "kind": "adapterAttached",
+          "commandId": "wb-attach-K-B",
+          "at": "2026-12-04T01:54:14.003Z"
+        }
+      ],
+      "source": "device:rack-readers",
+      "deviceSource": "rack-readers",
+      "minute": 15,
+      "key": "adapter",
+      "seq": 3,
+      "kind": "adapterAttached",
+      "label": "B",
+      "adapter": "K",
+      "supported": [
+        "P"
+      ]
+    },
+    {
+      "id": "f0007",
+      "dedupeKey": "styleActive:D:7",
+      "createdAt": "2026-12-04T01:54:13.883Z",
+      "observations": [
+        {
+          "boot": 1,
+          "seq": 2,
+          "key": "independent",
+          "kind": "styleActive",
+          "commandId": null,
+          "at": "2026-12-04T01:54:13.883Z"
+        }
+      ],
+      "source": "device:south-style",
+      "deviceSource": "south-style",
+      "minute": 17,
+      "key": "independent",
+      "seq": 2,
+      "kind": "styleActive",
+      "credentialId": "ACTIVE-D-7",
+      "issuer": "south-style",
+      "label": "D",
+      "detail": "row4",
+      "style": 7
+    },
+    {
+      "id": "f0008",
+      "dedupeKey": "scopeApplication:B:relend:v1",
+      "createdAt": "2026-12-04T01:54:13.889Z",
+      "observations": [],
+      "kind": "scopeApplication",
+      "credentialId": "RELEND-B-v1",
+      "source": "case.events[17] askRelend",
+      "minute": 17,
+      "label": "B",
+      "version": 1,
+      "intent": "relend",
+      "basis": "physical-style-3",
+      "status": "held-pending-cross-confirmation"
+    },
+    {
+      "id": "f0009",
+      "dedupeKey": "control:swappedSlots:N1-N2",
+      "createdAt": "2026-12-04T01:54:13.905Z",
+      "observations": [],
+      "kind": "control",
+      "controlType": "slotSwap",
+      "source": "case.control.swappedSlots",
+      "minute": 24,
+      "slots": [
+        "N1",
+        "N2"
+      ],
+      "note": "演练面板物理换槽；无对应设备报告键，作为控制输入由裁决引擎处理"
+    },
+    {
+      "id": "f0010",
+      "dedupeKey": "control:wrongAdapter:C",
+      "createdAt": "2026-12-04T01:54:13.916Z",
+      "observations": [],
+      "kind": "control",
+      "controlType": "wrongAdapter",
+      "source": "case.control.wrongAdapter",
+      "minute": 25,
+      "label": "C",
+      "adapter": "K"
+    },
+    {
+      "id": "f0011",
+      "dedupeKey": "physicalRemoved:A:N1:left-A",
+      "createdAt": "2026-12-04T01:54:13.950Z",
+      "observations": [
+        {
+          "boot": 1,
+          "seq": 4,
+          "key": "detached-a",
+          "kind": "detached",
+          "commandId": "wb-unrack-A",
+          "at": "2026-12-04T01:54:13.950Z"
+        },
+        {
+          "boot": 2,
+          "seq": null,
+          "key": "detached-a",
+          "kind": "detached",
+          "commandId": "wb-unrack-A",
+          "at": "2026-12-04T01:54:14.003Z"
+        }
+      ],
+      "source": "device:rack-readers",
+      "deviceSource": "rack-readers",
+      "minute": 30,
+      "key": "detached-a",
+      "seq": 4,
+      "kind": "physicalRemoved",
+      "label": "A",
+      "slot": "N1",
+      "rack": "northRack",
+      "proof": "left-A"
+    },
+    {
+      "id": "f0012",
+      "dedupeKey": "styleAccepted:B:3",
+      "createdAt": "2026-12-04T01:54:13.978Z",
+      "observations": [
+        {
+          "boot": 1,
+          "seq": 3,
+          "key": "style-3",
+          "kind": "styleAccepted",
+          "commandId": "wb-accept-style-B",
+          "at": "2026-12-04T01:54:13.978Z"
+        },
+        {
+          "boot": 2,
+          "seq": 2,
+          "key": "style-3",
+          "kind": "styleAccepted",
+          "commandId": "wb-accept-style-B",
+          "at": "2026-12-04T01:54:14.043Z"
+        },
+        {
+          "boot": 2,
+          "seq": null,
+          "key": "style-3",
+          "kind": "styleAccepted",
+          "commandId": "wb-accept-style-B",
+          "at": "2026-12-04T01:54:14.051Z"
+        }
+      ],
+      "source": "device:south-style",
+      "deviceSource": "south-style",
+      "minute": 35,
+      "key": "style-3",
+      "seq": 3,
+      "kind": "styleAccepted",
+      "credentialId": "XCF-B-3",
+      "issuer": "south-style",
+      "label": "B",
+      "style": 3,
+      "replaces": "SB2"
+    },
+    {
+      "id": "f0013",
+      "dedupeKey": "scopeApplication:B:relend:v2",
+      "createdAt": "2026-12-04T01:54:13.983Z",
+      "observations": [],
+      "kind": "scopeApplication",
+      "credentialId": "RELEND-B-v2",
+      "source": "case.events[17] askRelend + style-3",
+      "minute": 35,
+      "label": "B",
+      "version": 2,
+      "intent": "relend",
+      "basis": "cross-confirmed-style-3",
+      "status": "accepted",
+      "grant": "XCF-B-3",
+      "replaces": "SB2"
+    },
+    {
+      "id": "f0014",
+      "dedupeKey": "control:lateOldDisplay:B:N2:3:2",
+      "createdAt": "2026-12-04T01:54:14.013Z",
+      "observations": [],
+      "kind": "lateDisplayReplay",
+      "source": "case.control.lateOldDisplay",
+      "minute": 12,
+      "replay": true,
+      "label": "B",
+      "slot": "N2",
+      "short": "3",
+      "style": 2,
+      "note": "旧网关恢复时再次报告的旧版短码/样式快照"
+    }
+  ],
+  "commands": [
+    {
+      "key": "south:wb-dispatch-B",
+      "device": "south",
+      "id": "wb-dispatch-B",
+      "verb": "dispatch",
+      "subject": "B",
+      "phase": "observed",
+      "receipt": "known",
+      "signature": "5d88a697ec09bbe8fee3069f856faaa81d28ab5452768e196f8b491e71064447",
+      "updatedAt": "2026-12-04T01:54:14.050Z"
+    },
+    {
+      "key": "rack:wb-rewrite-B",
+      "device": "rack",
+      "id": "wb-rewrite-B",
+      "verb": "rewrite",
+      "subject": "B",
+      "phase": "observed",
+      "receipt": "known",
+      "signature": "1ced3cb7ec0d32a02615d899b95a5811a29ff09b40e8ac2af028eeceb59acd33",
+      "updatedAt": "2026-12-04T01:54:14.053Z"
+    },
+    {
+      "key": "rack:wb-attach-K-B",
+      "device": "rack",
+      "id": "wb-attach-K-B",
+      "verb": "attach-adapter",
+      "subject": "B",
+      "phase": "observed",
+      "receipt": "adapter",
+      "signature": "967c4cc046efc3cba22dc93a644534aa70f1c97bf9890adbcf45110c07c47056",
+      "updatedAt": "2026-12-04T01:54:14.053Z"
+    },
+    {
+      "key": "rack:wb-attach-K-C",
+      "device": "rack",
+      "id": "wb-attach-K-C",
+      "verb": "attach-adapter",
+      "subject": "C",
+      "phase": "accepted",
+      "receipt": null,
+      "signature": "7c88e21879277eaa102e7f6b2f97e1f84fb4ec0d6da5ee4139af5402618b03c6",
+      "updatedAt": "2026-12-04T01:54:14.053Z"
+    },
+    {
+      "key": "rack:wb-unrack-A",
+      "device": "rack",
+      "id": "wb-unrack-A",
+      "verb": "unrack",
+      "subject": "A",
+      "phase": "observed",
+      "receipt": "detached-a",
+      "signature": "d5718f57efe4eb5dfc8384ba2225e3a99922ff16ffb7c63ab2f17ac331df0c10",
+      "updatedAt": "2026-12-04T01:54:14.053Z"
+    },
+    {
+      "key": "south:wb-accept-style-B",
+      "device": "south",
+      "id": "wb-accept-style-B",
+      "verb": "accept-style",
+      "subject": "B",
+      "phase": "observed",
+      "receipt": "style-3",
+      "signature": "498f6865fb8c902ea4b8a4436dbf9997bafed20155fdee0cda6d90ee69092880",
+      "updatedAt": "2026-12-04T01:54:14.050Z"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "PROP-cp-p-13",
+      "recordedAt": "2026-12-04T01:54:13.803Z",
+      "label": "B",
+      "reader": "P",
+      "intent": "offrack",
+      "minute": 13,
+      "verdict": "ambiguous",
+      "code": "SHORT_COLLISION",
+      "number": "3",
+      "tokens": {
+        "short": "3"
+      },
+      "scope": "portable-identity",
+      "checkpoint": "cp-p-13"
+    },
+    {
+      "id": "PROP-cp-p-15b",
+      "recordedAt": "2026-12-04T01:54:13.862Z",
+      "label": "B",
+      "reader": "P",
+      "intent": "offrack",
+      "minute": 15,
+      "verdict": "allowed",
+      "code": "OFFRACK_PROPOSAL_OK",
+      "number": "8",
+      "tokens": {
+        "short": "8",
+        "adapter": "K"
+      },
+      "scope": "old-station-offrack",
+      "checkpoint": "cp-p-15b"
+    },
+    {
+      "id": "PROP-cp-q-16",
+      "recordedAt": "2026-12-04T01:54:13.867Z",
+      "label": "B",
+      "reader": "Q",
+      "intent": "offrack",
+      "minute": 16,
+      "verdict": "allowed",
+      "code": "OFFRACK_PROPOSAL_OK",
+      "number": "8",
+      "tokens": {
+        "short": "8"
+      },
+      "scope": "old-station-offrack",
+      "checkpoint": "cp-q-16"
+    },
+    {
+      "id": "PROP-cp-q-16-return",
+      "recordedAt": "2026-12-04T01:54:13.873Z",
+      "label": "B",
+      "reader": "Q",
+      "intent": "return",
+      "minute": 16,
+      "verdict": "allowed",
+      "code": "RETURN_PROPOSAL_OK",
+      "number": "8",
+      "tokens": {
+        "short": "8"
+      },
+      "scope": "old-station-return",
+      "checkpoint": "cp-q-16-return"
+    },
+    {
+      "id": "PROP-cp-south-17",
+      "recordedAt": "2026-12-04T01:54:13.894Z",
+      "label": "B",
+      "reader": "south",
+      "intent": "relend",
+      "minute": 17,
+      "verdict": "blocked",
+      "code": "STYLE_NOT_CROSS_CONFIRMED",
+      "number": null,
+      "tokens": {
+        "detail": "row2",
+        "styleRevision": 2
+      },
+      "scope": "south-relend",
+      "checkpoint": "cp-south-17"
+    },
+    {
+      "id": "PROP-cp-south-35",
+      "recordedAt": "2026-12-04T01:54:13.987Z",
+      "label": "B",
+      "reader": "south",
+      "intent": "relend",
+      "minute": 35,
+      "verdict": "allowed",
+      "code": "SOUTH_STYLE_ACCEPTED",
+      "number": null,
+      "tokens": {
+        "detail": "row2",
+        "styleRevision": 3
+      },
+      "scope": "south-cross-confirmed-relend",
+      "checkpoint": "cp-south-35"
+    }
+  ],
+  "checks": [
+    {
+      "id": "devices-online",
+      "title": "两台设备 source 与资料一致",
+      "pass": true,
+      "detail": "{\"rack\":\"rack-readers\",\"south\":\"south-style\"}"
+    },
+    {
+      "id": "dispatch-accepted",
+      "title": "dispatch-accepted",
+      "pass": true,
+      "detail": "id=wb-dispatch-B phase=accepted"
+    },
+    {
+      "id": "b-received-rb",
+      "title": "b-received-rb",
+      "pass": true,
+      "detail": "kind=receipt id=RB slot=N2"
+    },
+    {
+      "id": "dispatch-command-idempotent",
+      "title": "dispatch-command-idempotent",
+      "pass": true,
+      "detail": "retry status=200 phase=observed"
+    },
+    {
+      "id": "collision-evidence",
+      "title": "collision-evidence",
+      "pass": true,
+      "detail": "{\"rack\":\"northRack\",\"A\":[\"N1\",\"3\"],\"B\":[\"N2\",\"3\"]}"
+    },
+    {
+      "id": "cp-p-13",
+      "title": "P 在改版/挂标记前为 B 请求脱架",
+      "pass": true,
+      "detail": "ambiguous:SHORT_COLLISION"
+    },
+    {
+      "id": "rewrite-command-accepted",
+      "title": "rewrite-command-accepted",
+      "pass": true,
+      "detail": "phase=accepted"
+    },
+    {
+      "id": "rewrite-style-applied",
+      "title": "rewrite-style-applied",
+      "pass": true,
+      "detail": "{\"short\":\"8\",\"style\":3,\"slot\":\"N2\"}"
+    },
+    {
+      "id": "cp-rewrite-a-15",
+      "title": "B 写屏后立即复核 A 的 RA 原位置借用",
+      "pass": true,
+      "detail": "valid"
+    },
+    {
+      "id": "attach-command-accepted",
+      "title": "attach-command-accepted",
+      "pass": true,
+      "detail": "phase=accepted"
+    },
+    {
+      "id": "adapter-attached-k",
+      "title": "adapter-attached-k",
+      "pass": true,
+      "detail": "{\"adapter\":\"K\",\"supported\":[\"P\"]}"
+    },
+    {
+      "id": "cp-p-15b",
+      "title": "改版 + K 之后 P 联合读数为 B 提脱架",
+      "pass": true,
+      "detail": "allowed:OFFRACK_PROPOSAL_OK"
+    },
+    {
+      "id": "cp-q-16",
+      "title": "Q（只读短码）为 B 提脱架",
+      "pass": true,
+      "detail": "allowed:OFFRACK_PROPOSAL_OK"
+    },
+    {
+      "id": "cp-q-16-return",
+      "title": "Q 为 B 提回借/回架",
+      "pass": true,
+      "detail": "allowed:RETURN_PROPOSAL_OK"
+    },
+    {
+      "id": "d-independent-style-active",
+      "title": "d-independent-style-active",
+      "pass": true,
+      "detail": "{\"label\":\"D\",\"style\":7}"
+    },
+    {
+      "id": "cp-south-17",
+      "title": "南站在交叉确认前受理 B 重新申请范围",
+      "pass": true,
+      "detail": "blocked:STYLE_NOT_CROSS_CONFIRMED"
+    },
+    {
+      "id": "d-south-own-credential",
+      "title": "d-south-own-credential",
+      "pass": true,
+      "detail": "allowed:INDEPENDENT_CREDENTIAL"
+    },
+    {
+      "id": "cp-verify-a-21",
+      "title": "现场按旧凭条 RA 核对 A（verifyRackClaim）",
+      "pass": true,
+      "detail": "valid"
+    },
+    {
+      "id": "cp-swap-a",
+      "title": "N1↔N2 换槽控制后重新核对 A 的原位置",
+      "pass": true,
+      "detail": "stale-position"
+    },
+    {
+      "id": "wrong-adapter-c-engine-denied",
+      "title": "wrong-adapter-c-engine-denied",
+      "pass": true,
+      "detail": "blocked:ADAPTER_WRONG_LABEL owner=B"
+    },
+    {
+      "id": "wrong-adapter-c-device-409",
+      "title": "wrong-adapter-c-device-409",
+      "pass": true,
+      "detail": "device status=409"
+    },
+    {
+      "id": "wrong-adapter-c-not-observed",
+      "title": "wrong-adapter-c-not-observed",
+      "pass": true,
+      "detail": "phase=accepted receipt=null"
+    },
+    {
+      "id": "unrack-a-accepted",
+      "title": "unrack-a-accepted",
+      "pass": true,
+      "detail": "phase=accepted"
+    },
+    {
+      "id": "a-physical-detached",
+      "title": "a-physical-detached",
+      "pass": true,
+      "detail": "{\"proof\":\"left-A\",\"slot\":\"N1\"}"
+    },
+    {
+      "id": "cp-detach-a-30",
+      "title": "A 物理取下（unrack 回证 left-A）",
+      "pass": true,
+      "detail": "removed"
+    },
+    {
+      "id": "a-removal-not-return",
+      "title": "a-removal-not-return",
+      "pass": true,
+      "detail": "取下回证存在但无借方退回凭证，RA 旧借用继续挂账可查"
+    },
+    {
+      "id": "accept-style-accepted",
+      "title": "accept-style-accepted",
+      "pass": true,
+      "detail": "phase=accepted"
+    },
+    {
+      "id": "b-style-cross-accepted",
+      "title": "b-style-cross-accepted",
+      "pass": true,
+      "detail": "{\"style\":3,\"replaces\":\"SB2\"}"
+    },
+    {
+      "id": "cp-south-35",
+      "title": "拿到交叉确认后南站复借成立",
+      "pass": true,
+      "detail": "allowed:SOUTH_STYLE_ACCEPTED"
+    },
+    {
+      "id": "rack-reboot-409-old-boot",
+      "title": "rack-reboot-409-old-boot",
+      "pass": true,
+      "detail": "旧 boot=1 请求返回 409 并给出新 boot=2"
+    },
+    {
+      "id": "old-gateway-replay-merged",
+      "title": "old-gateway-replay-merged",
+      "pass": true,
+      "detail": "duplicated=true observations=2"
+    },
+    {
+      "id": "south-prior-applications-replay",
+      "title": "south-prior-applications-replay",
+      "pass": true,
+      "detail": "dispatch=200 accept=200/observed"
+    },
+    {
+      "id": "b-final-display-8",
+      "title": "b-final-display-8",
+      "pass": true,
+      "detail": "B 最终显示=8/style3"
+    },
+    {
+      "id": "sb2-not-reactivated",
+      "title": "sb2-not-reactivated",
+      "pass": true,
+      "detail": "SB2 保留=true 取代告警=true B复借=allowed/SOUTH_STYLE_ACCEPTED grant取代=SB2"
+    },
+    {
+      "id": "invariant-no-duplicate-number",
+      "title": "invariant-no-duplicate-number",
+      "pass": true,
+      "detail": "conflicts=0, B-under-3=true"
+    },
+    {
+      "id": "late-old-display-ignored",
+      "title": "late-old-display-ignored",
+      "pass": true,
+      "detail": "lateOldDisplay 被标记为陈旧重放，不改变当前范围"
+    },
+    {
+      "id": "cp-late-replay",
+      "title": "旧网关恢复重报同一短码/旧样式控制",
+      "pass": true,
+      "detail": "stale-ignored"
+    },
+    {
+      "id": "d-independent-final",
+      "title": "d-independent-final",
+      "pass": true,
+      "detail": "allowed:INDEPENDENT_CREDENTIAL"
+    },
+    {
+      "id": "a-final-removed-state",
+      "title": "a-final-removed-state",
+      "pass": true,
+      "detail": "blocked:PHYSICALLY_REMOVED"
+    },
+    {
+      "id": "a-portable-offrack-blocked-after-detach",
+      "title": "a-portable-offrack-blocked-after-detach",
+      "pass": true,
+      "detail": "blocked:PHYSICALLY_REMOVED"
+    },
+    {
+      "id": "d-not-visible-on-north-rack",
+      "title": "d-not-visible-on-north-rack",
+      "pass": true,
+      "detail": "blocked:LOCATION_OUT_OF_READER_SCOPE"
+    },
+    {
+      "id": "wrong-adapter-c-final",
+      "title": "wrong-adapter-c-final",
+      "pass": true,
+      "detail": "blocked:ADAPTER_WRONG_LABEL"
+    },
+    {
+      "id": "all-checkpoints-match-plan",
+      "title": "all-checkpoints-match-plan",
+      "pass": true,
+      "detail": "11 个核对点全部符合计划"
+    }
+  ]
+}
